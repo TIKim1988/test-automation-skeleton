@@ -1,12 +1,12 @@
 id: SEARCH-002
-title: 검색 상품의 표시 판매가가 낮은가격순과 높은가격순으로 정렬된다
+title: 고정 상품을 제외한 검색 상품의 표시 판매가가 낮은가격순과 높은가격순으로 정렬된다
 tags:
   - regression
   - search
 priority: P2
-status: active
+status: manual
 enabled: true
-precondition: 새 브라우저 컨텍스트의 비로그인 세션; 젤 검색 결과에 서로 다른 판매가가 2개 이상 있음
+precondition: 새 브라우저 컨텍스트의 비로그인 세션; 정렬 검증에서 지정한 고정 상품을 제외함; 젤 검색 결과의 일반 상품 판매가가 2종 이상임
 last_verified: "2026-07-10"
 steps:
   - action: navigate

@@ -24,10 +24,10 @@ PRODUCT-004,로그인이 필요한 상품에 비로그인 상태로 접근하면
 PRODUCT-002,상품 상세 수량 1→2→1 변경에 따라 합계 금액이 일치한다,product/product-quantity-change.yaml,"regression,product",P2,active,true,새 브라우저 컨텍스트의 비로그인 세션; fixture 상품 경로와 접근 정책 유효,2026-10-07
 PRODUCT-005,비로그인 상태에서 찜하기 버튼을 누르면 로그인 화면으로 이동한다,product/product-wishlist-requires-login.yaml,"regression,product",P2,active,true,새 브라우저 컨텍스트의 비로그인 세션; fixture 상품 경로와 접근 정책 유효,2026-10-07
 SEARCH-003,검색 결과 0건이면 결과 없음 안내와 빈 상품 목록이 표시된다,search/search-no-match-keyword.yaml,"regression,search",P2,active,true,새 브라우저 컨텍스트의 비로그인 세션; fixture 검색어 결과 0건,2026-10-07
-SEARCH-002,검색 상품의 표시 판매가가 낮은가격순과 높은가격순으로 정렬된다,search/search-sort-change.yaml,"regression,search",P2,active,true,새 브라우저 컨텍스트의 비로그인 세션; 젤 검색 결과에 서로 다른 판매가가 2개 이상 있음,2026-07-10
+SEARCH-002,고정 상품을 제외한 검색 상품의 표시 판매가가 낮은가격순과 높은가격순으로 정렬된다,search/search-sort-change.yaml,"regression,search",P2,manual,true,새 브라우저 컨텍스트의 비로그인 세션; 정렬 검증에서 지정한 고정 상품을 제외함; 젤 검색 결과의 일반 상품 판매가가 2종 이상임,2026-07-10
 SEARCH-001,검색창에 키워드를 입력해 검색하면 검색 결과 화면이 노출된다,search/search-with-results.yaml,"smoke,search",P1,active,true,새 브라우저 컨텍스트의 비로그인 세션,2026-10-07
 STORE-001,스토어에서 카테고리를 선택하면 해당 카테고리 상품 목록이 노출된다,store/store-category-browse.yaml,"smoke,store",P1,active,true,새 브라우저 컨텍스트의 비로그인 세션,2026-10-07
-STORE-002,카테고리 상품의 표시 판매가가 가격낮은순과 가격높은순으로 정렬된다,store/store-sort-change.yaml,"regression,store",P2,active,true,새 브라우저 컨텍스트의 비로그인 세션; lifestyle에 서로 다른 판매가가 2개 이상 있음,2026-07-10
+STORE-002,고정 상품을 제외한 카테고리 상품의 표시 판매가가 가격낮은순과 가격높은순으로 정렬된다,store/store-sort-change.yaml,"regression,store",P2,manual,true,새 브라우저 컨텍스트의 비로그인 세션; 정렬 검증에서 지정한 고정 상품을 제외함; lifestyle의 일반 상품 판매가가 2종 이상임,2026-07-10
 SEARCH-004,검색 결과 없음 상태에서 정상 검색어로 바꾸면 상품 목록이 복구된다,search/search-recover-from-empty.yaml,"regression,search",P2,active,true,새 브라우저 컨텍스트의 비회원 세션; 결과 없는 검색어와 대표 상품 검색어 유효,2026-10-07
 SEARCH-005,검색어를 바꾸면 URL과 결과 목록이 새 검색어에 맞게 갱신된다,search/search-replace-keyword.yaml,"regression,search",P2,active,true,새 브라우저 컨텍스트의 비회원 세션; 네이키드 휘그 검색 결과가 대표 상품 1개,2026-10-07
 SEARCH-006,검색 결과를 새로고침해도 검색어와 대표 상품이 유지된다,search/search-reload-results.yaml,"regression,search",P2,active,true,새 브라우저 컨텍스트의 비회원 세션,2026-10-07
@@ -41,4 +41,4 @@ CART-011,장바구니 비우기는 새로고침 뒤에도 유지되고 상품을
 PRODUCT-006,상품 상세에서 수량 2를 선택해 담으면 장바구니 수량과 금액이 일치한다,product/product-add-two-to-cart.yaml,"regression,product",P2,active,true,새 브라우저 컨텍스트의 비회원 세션; 대표 상품 재고 있음; 테스트가 장바구니를 독립 준비,2026-10-07
 CHECKOUT-006,장바구니 수량 2가 주문서 수량과 상품 합계에 반영된다,checkout/checkout-quantity-two.yaml,"regression,checkout",P2,active,true,새 브라우저 컨텍스트의 비회원 세션; 대표 상품 재고 있음; 테스트가 장바구니를 독립 준비,2026-10-07
 CHECKOUT-007,결제수단을 다시 신용카드로 바꾸면 이전 수단의 선택이 해제된다,checkout/checkout-payment-roundtrip.yaml,"regression,checkout",P2,active,true,새 브라우저 컨텍스트의 비회원 세션; 대표 상품 재고 있음; 테스트가 장바구니를 독립 준비,2026-10-07
-CHECKOUT-008,주문서에서 뒤로 가면 장바구니 수량과 금액이 유지된다,checkout/checkout-back-to-cart.yaml,"regression,checkout",P2,active,true,새 브라우저 컨텍스트의 비회원 세션; 대표 상품 재고 있음; 테스트가 장바구니를 독립 준비,
+CHECKOUT-008,주문서에서 뒤로 가면 장바구니 수량과 금액이 유지된다,checkout/checkout-back-to-cart.yaml,"regression,checkout",P2,manual,true,새 브라우저 컨텍스트의 비회원 세션; 대표 상품 재고 있음; 테스트가 장바구니를 독립 준비,

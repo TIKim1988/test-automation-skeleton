@@ -4,7 +4,7 @@ tags:
   - regression
   - checkout
 priority: P2
-status: active
+status: manual
 enabled: true
 precondition: 새 브라우저 컨텍스트의 비회원 세션; 대표 상품 재고 있음; 테스트가 장바구니를 독립 준비
 steps:

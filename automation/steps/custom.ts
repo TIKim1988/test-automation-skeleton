@@ -5,8 +5,9 @@ import { cartMutation } from '../pages/cart-mutations';
 
 export const customSteps: Record<string, CustomStepFn> = {
   open_home_banner: async (page) => {
-    await page.getByRole('button', {name:'1번 슬라이드로 이동', exact:true}).click();
-    const link = page.getByRole('region', {name:'이벤트 배너', exact:true}).getByRole('link').first();
+    const banner = page.getByRole('region', {name:'이벤트 배너', exact:true, includeHidden:true});
+    await page.locator('section').filter({has:banner}).getByRole('button', {name:'1번으로 이동', exact:true}).click();
+    const link = banner.getByRole('link', {includeHidden:true}).first();
     await expect(link).toBeVisible();
     const href = await link.getAttribute('href');
     if (!href || !/^\/(event|product|brand-category)\//.test(href)) throw new Error('배너 목적지 경로가 유효하지 않아.');
@@ -15,7 +16,9 @@ export const customSteps: Record<string, CustomStepFn> = {
     await expect(page.getByRole('main')).toBeVisible();
   },
   open_home_product: async (page) => {
-    const link = page.getByRole('tabpanel', {name:'헬스케어', exact:true}).getByRole('link', {name:/로마 베이브/});
+    // 주소를 읽는 동안 팝업이 배경을 inert로 바꿔도 같은 링크를 유지해. 클릭은 팝업 핸들러가 처리해.
+    const link = page.getByRole('tabpanel', {name:'헬스케어', exact:true, includeHidden:true})
+      .getByRole('link', {name:/로마 베이브/, includeHidden:true});
     await expect(link).toBeVisible();
     const href = await link.getAttribute('href');
     if (!href || !href.startsWith('/product/')) throw new Error('인기상품 목적지가 유효하지 않아.');
@@ -98,7 +101,7 @@ export const customSteps: Record<string, CustomStepFn> = {
     const input = header.getByRole('searchbox', {name:'상품 검색',exact:true});
     if (!await input.isVisible()) await header.getByRole('button', {name:'검색',exact:true}).click();
     await input.fill(step.value);
-    await header.getByRole('button', {name:'검색',exact:true}).click();
+    // 입력 후 자동 검색이 이동을 마칠 때까지 기다려. 즉시 제출하면 예약된 검색이 상품 클릭 뒤에 다시 실행될 수 있어.
     await expect(page).toHaveURL(url => url.pathname === '/search' && url.searchParams.get('q') === step.value);
     await expect(page.getByRole('heading', {name:'상품검색',exact:true})).toBeVisible();
   },

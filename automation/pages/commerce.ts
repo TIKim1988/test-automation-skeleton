@@ -2,7 +2,12 @@ import { expect, type Page, type Locator } from '@playwright/test';
 import { displayedText } from './rendered-text';
 
 export function productTotals(page: Page) { return page.getByRole('main').getByText(/^총\s/).locator('..'); }
-export async function productTotal(page: Page) { return won(await displayedText(productTotals(page).locator('number-flow-react').nth(1))); }
+export async function productTotal(page: Page) {
+  const values = await Promise.all((await productTotals(page).locator('number-flow-react').all()).map(displayedText));
+  const amounts = values.filter(value => /^-?[\d,]+원$/.test(value));
+  expect(amounts, '상품 합계 영역에는 현재 원화 금액이 하나 있어야 해.').toHaveLength(1);
+  return won(amounts[0]);
+}
 export async function assertProductQuantity(page: Page, quantity: number) {
   await expect.poll(() => displayedText(productTotals(page).locator('number-flow-react').nth(0))).toBe(String(quantity));
 }
