@@ -4,16 +4,27 @@ import { CommercePage, won, productTotal, assertProductQuantity, positiveQuantit
 import { cartMutation } from '../pages/cart-mutations';
 
 export const customSteps: Record<string, CustomStepFn> = {
-  open_home_banner: async (page) => {
+  open_home_banner: async (page, step) => {
+    const slide = positiveQuantity(step.value);
     const banner = page.getByRole('region', {name:'이벤트 배너', exact:true, includeHidden:true});
-    await page.locator('section').filter({has:banner}).getByRole('button', {name:'1번으로 이동', exact:true}).click();
-    const link = banner.getByRole('link', {includeHidden:true}).first();
+    await page.locator('section').filter({has:banner}).getByRole('button', {name:`${slide}번으로 이동`, exact:true}).click();
+    const link = banner.getByRole('link', {includeHidden:true}).nth(slide - 1);
     await expect(link).toBeVisible();
     const href = await link.getAttribute('href');
-    if (!href || !/^\/(event|product|brand-category)\//.test(href)) throw new Error('배너 목적지 경로가 유효하지 않아.');
-    await link.click();
-    await expect(page).toHaveURL(new URL(href, page.url()).href);
-    await expect(page.getByRole('main')).toBeVisible();
+    if (!href) throw new Error('배너 목적지 URL이 없어.');
+    const target = new URL(href, page.url());
+    if (!['http:', 'https:'].includes(target.protocol)) throw new Error(`배너 목적지가 웹 URL이 아니야: ${href}`);
+    // 단축 링크의 정상 리디렉션도 클릭 전에 확인해 최종 주소를 비교해.
+    const response = await page.request.get(target.href, {timeout:step.timeoutMs ?? 15_000});
+    const expected = new URL(response.url());
+    if (target.hash) expected.hash = target.hash;
+    const opensNewTab = (await link.getAttribute('target'))?.toLowerCase() === '_blank';
+    const [destination] = await Promise.all([
+      opensNewTab ? page.waitForEvent('popup') : Promise.resolve(page),
+      link.click(),
+    ]);
+    await expect(destination, `선택한 배너 ${slide}의 목적지: ${target.href}`)
+      .toHaveURL(expected.href, {timeout:step.timeoutMs ?? 15_000});
   },
   open_home_product: async (page) => {
     // 주소를 읽는 동안 팝업이 배경을 inert로 바꿔도 같은 링크를 유지해. 클릭은 팝업 핸들러가 처리해.

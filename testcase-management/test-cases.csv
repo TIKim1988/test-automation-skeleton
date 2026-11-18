@@ -9,8 +9,8 @@ CHECKOUT-002,주문자와 수령자에 서로 다른 값을 입력하면 각각 
 CHECKOUT-001,비로그인 상태에서도 장바구니의 주문하기를 통해 주문서 화면에 진입할 수 있다,checkout/checkout-guest-entry.yaml,"smoke,checkout",P1,active,true,새 브라우저 컨텍스트의 비로그인 세션; 대표 상품 재고 있음; 테스트가 상품 1개를 독립적으로 담고 완료 확인,2026-10-07
 CHECKOUT-003,주문서 화면에서 결제 수단을 선택할 수 있다,checkout/checkout-payment-methods.yaml,"regression,checkout",P2,active,true,새 브라우저 컨텍스트의 비로그인 세션; 대표 상품 재고 있음; 테스트가 상품 1개를 독립적으로 담고 완료 확인,2026-10-07
 CHECKOUT-004,주문서 화면에 이용약관/개인정보처리방침 안내가 노출된다,checkout/checkout-terms-links-visible.yaml,"regression,checkout",P2,active,true,새 브라우저 컨텍스트의 비로그인 세션; 대표 상품 재고 있음; 테스트가 상품 1개를 독립적으로 담고 완료 확인,2026-10-07
-HOME-004,배너 슬라이드 클릭 후 사이트 헤더 내비게이션이 유지된다,home/home-banner-slide-link.yaml,"regression,home",P2,active,true,"새 비회원 세션, 홈 배너와 헬스케어 인기상품 목록 노출",2026-10-07
-HOME-003,"배너 슬라이드 클릭 시 해당 이벤트, 상품 페이지로 이동한다",home/home-banner-visible.yaml,"smoke,home",P1,active,true,"새 비회원 세션, 홈 배너와 헬스케어 인기상품 목록 노출",2026-10-07
+HOME-004,두 번째 배너를 클릭하면 사전에 확인한 목적지 URL로 이동한다,home/home-banner-slide-link.yaml,"regression,home",P2,active,true,새 비회원 세션; 선택한 배너와 목적지 링크 노출; 내부·외부 링크와 새 탭 이동 지원,2026-11-18
+HOME-003,첫 번째 배너를 클릭하면 사전에 확인한 목적지 URL로 이동한다,home/home-banner-visible.yaml,"smoke,home",P1,active,true,새 비회원 세션; 선택한 배너와 목적지 링크 노출; 내부·외부 링크와 새 탭 이동 지원,2026-11-18
 HOME-008,풋터 비회원 주문조회 링크 클릭 시 주문조회 페이지로 이동한다,home/home-footer-links.yaml,"regression,home",P2,active,true,"새 비회원 세션, 홈 배너와 헬스케어 인기상품 목록 노출",2026-10-07
 HOME-007,풋터 이용약관 링크 클릭 시 이용약관 페이지로 이동한다,home/home-footer-visible.yaml,"smoke,home",P1,active,true,"새 비회원 세션, 홈 배너와 헬스케어 인기상품 목록 노출",2026-10-07
 HOME-001,홈페이지 접속 시 헤더 내비게이션과 인기상품 영역이 노출된다,home/home-nav-and-popular-section.yaml,"smoke,home",P1,active,true,새 브라우저 컨텍스트의 비로그인 세션,2026-10-07
