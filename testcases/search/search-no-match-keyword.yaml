@@ -11,14 +11,8 @@ last_verified: "2026-10-07"
 steps:
   - action: navigate
     target: home_page
-  - action: click
-    target: header_search_button
-  - action: fill
-    target: search_input
+  - action: custom
     value: ${search.keyword_no_match}
-  - action: click
-    target: search_submit_button
-  - action: assert_visible
-    target: search_page_heading
+    name: search_for
   - action: custom
     name: assert_empty_search

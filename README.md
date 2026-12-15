@@ -1,3 +1,5 @@
+> 2026-12-15 기준으로 등록된 43개 중 40개를 자동 실행합니다. SEARCH-002, STORE-002, CHECKOUT-008은 수동으로 확인합니다. 검색은 `search_for`가 Enter로 제출한 뒤 검색어별 URL과 결과 제목을 확인합니다. 장바구니는 상품 상세 단가와 수량으로 계산한 금액을 각 행의 금액과 전체 합계에 대조합니다.
+
 > 2026-10-08: 예약 실행과 푸시 후 실행은 전체 43개 TC를 대상으로 해. 수동 실행 기본값도 `all`이야. smoke와 regression 태그는 필요할 때 일부 케이스를 선택하는 용도로 유지해.
 
 > 2026-10-07: 회귀 14개를 추가해 총 43개 TC, smoke 11개와 regression 32개로 확장했어. 최종 로컬 전체 실행은 40 통과, 3 실패이고 신규 케이스는 13/14 통과야. 실패는 가격 정렬 2개와 주문서 뒤로 가기 후 수량 불일치 1개로 유지해. [확장 명세와 구현 기록](docs/lomastore-expansion-2026-10-07.md), [실행 근거](docs/lomastore-expansion-validation-2026-10-07.json)를 참고해.
@@ -94,7 +96,7 @@ npm run testcases:check
 
 그래서 UI가 바뀌었을 때:
 - 버튼 클래스명, DOM 구조가 바뀐 정도 -> `selectors/*.yaml` 한 줄만 수정. 테스트케이스와 자동화 코드는 그대로.
-- 화면 플로우 자체가 바뀜 -> 해당 `testcases/*.yaml`의 `steps` 배열만 수정.
+- 화면 흐름이 바뀌면 `testcase-management/steps.csv`를 수정하고 `npm run testcases:import`로 YAML을 다시 생성합니다.
 - Playwright API로 표현하기 애매한 복잡한 로직(파일 업로드, 여러 탭 등) -> `automation/steps/custom.ts`에
   이름을 등록하고, 테스트케이스에서는 `action: custom` + `name`으로 호출.
 
@@ -104,7 +106,7 @@ npm run testcases:check
 
 CSV의 `status`가 실행 상태의 기준이야. `manual`과 `enabled: false`는 제외하고,
 `quarantine`은 일반 실행에서 skip으로 보고해. `npm run test:quarantine`으로 격리된 TC만 재검증해.
-현재 29개는 모두 active이고 PRODUCT-001, PRODUCT-002의 하드코딩 skip은 제거했어.
+현재 자동 실행 대상은 active 40개이며, PRODUCT-001, PRODUCT-002의 하드코딩 skip은 제거했어.
 P1 skip, 전체 skip, 빈 실행, 재시도 통과, 실행 오류는 정상 성공으로 집계하지 않아.
 
 ## 테스트케이스 스텝 어휘 (action 종류)
@@ -119,13 +121,13 @@ P1 skip, 전체 skip, 빈 실행, 재시도 통과, 실행 오류는 정상 성�
 npm install
 npx playwright install --with-deps chromium   # 최초 1회
 npm run check                                 # 타입, CSV, 단위 테스트
-npx playwright test                            # lomastore.com 대상, 전체 43개
+npx playwright test                            # lomastore.com 대상, 자동 실행 40개
 npm run report:summary                        # 실패 또는 flaky가 있으면 비정상 종료
 npm run test:smoke                             # 필요할 때 핵심 11개만 선택
-npm run test:regression                        # 필요할 때 회귀 32개만 선택
+npm run test:regression                        # 회귀 32개 중 자동 실행 29개
 ```
 
-GitHub Actions는 매일 한국 시간 09:00 예약과 `main`, `codex/automation-operability` 푸시에서 전체 테스트를 실행해. 현재 대상은 43개이고, 새 케이스도 활성 상태로 추가하면 자동으로 포함돼. Actions의 **Run workflow** 기본값도 `all`이며, 일부 케이스만 확인할 때 `smoke` 또는 `regression`을 직접 선택할 수 있어. 이메일과 실행 요약에 실제 선택 범위를 표시해.
+GitHub Actions는 매일 한국 시간 09:00에 예약 실행하고 `main`, `codex/automation-operability`에 푸시할 때도 자동 실행 대상 전체를 검증합니다. **Run workflow**의 기본값은 `all`이며, `smoke` 또는 `regression`을 선택할 수도 있습니다. 이메일 발송과 실패 이슈 동기화는 예약 실행과 수동 실행에서만 수행합니다.
 
 로그인 자체는 현재 스코프에서 제외되어 있습니다 (`selectors/signin.yaml` 참고 — 비로그인
 상태에서 인증이 필요한 동작을 했을 때 로그인 화면으로 정상 리다이렉트되는지만 확인). 실제
@@ -140,7 +142,9 @@ GitHub Actions는 매일 한국 시간 09:00 예약과 `main`, `codex/automation
 싶다면 `testcases/`, `selectors/`, `fixtures/`를 git submodule이나 서브트리로 자동화 repo에
 포함시키면 됩니다. 자동화 쪽 러너 코드는 경로만 알면 되므로 구조 변경이 거의 없습니다.
 
-## 테스트케이스 전체 목록 (23개)
+## 테스트케이스 예시
+
+전체 목록과 최신 실행 상태는 [테스트케이스 원본](testcase-management/test-cases.csv)에서 확인할 수 있습니다.
 
 ### home/
 

@@ -11,15 +11,9 @@ last_verified: "2026-07-10"
 steps:
   - action: navigate
     target: home_page
-  - action: click
-    target: header_search_button
-  - action: fill
-    target: search_input
+  - action: custom
     value: 젤
-  - action: click
-    target: search_submit_button
-  - action: assert_visible
-    target: search_page_heading
+    name: search_for
   - action: click
     target: search_sort_price_asc
   - action: custom

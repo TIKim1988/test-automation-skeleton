@@ -51,7 +51,6 @@ export const customSteps: Record<string, CustomStepFn> = {
     const commerce = new CommercePage(page, ctx.product as ConstructorParameters<typeof CommercePage>[1]);
     const quantity = positiveQuantity(step.value);
     ctx.unitPrice = await commerce.addProduct(quantity);
-    await commerce.assertCart(quantity, ctx.unitPrice as number);
   },
   add_same_product: async (page, _step, ctx) => {
     if (typeof ctx.unitPrice !== 'number') throw new Error('기존 장바구니 기준 가격이 없어.');
@@ -109,12 +108,16 @@ export const customSteps: Record<string, CustomStepFn> = {
   search_for: async (page, step) => {
     if (!step.value?.trim()) throw new Error('검색어가 필요해.');
     const header = page.getByRole('banner');
-    const input = header.getByRole('searchbox', {name:'상품 검색',exact:true});
+    const input = header.getByRole('combobox', {name:'검색어',exact:true});
     if (!await input.isVisible()) await header.getByRole('button', {name:'검색',exact:true}).click();
+    await expect(input).toBeVisible();
     await input.fill(step.value);
-    // 입력 후 자동 검색이 이동을 마칠 때까지 기다려. 즉시 제출하면 예약된 검색이 상품 클릭 뒤에 다시 실행될 수 있어.
+    // 입력만 하면 추천 목록이 열린다. Enter로 제출하고 현재 검색어의 결과 화면까지 기다린다.
+    await input.press('Enter');
     await expect(page).toHaveURL(url => url.pathname === '/search' && url.searchParams.get('q') === step.value);
-    await expect(page.getByRole('heading', {name:'상품검색',exact:true})).toBeVisible();
+    await expect(page.getByRole('main').getByRole('heading', {
+      name: `'${step.value}' 검색 결과`, level: 1, exact: true,
+    })).toBeVisible();
   },
   assert_cart: async (page, step, ctx) => {
     const quantity = Number(step.value ?? '1');

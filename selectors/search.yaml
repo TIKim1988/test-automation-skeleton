@@ -1,18 +1,7 @@
 pages:
   search_page: /search
 elements:
-  search_input:
-    role: searchbox
-    name: 상품 검색
-    exact: true
-    scope: header_scope
-  search_submit_button:
-    role: button
-    name: 검색
-    scope: header_scope
-  search_page_heading:
-    role: heading
-    name: 상품검색
+  # 헤더 열기, 입력, Enter 제출과 검색어별 제목 확인은 search_for에서 처리한다.
   search_sort_relevance:
     role: button
     name: 관련도순

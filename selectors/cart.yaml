@@ -37,11 +37,11 @@ elements:
     name: 홈으로
     scope: main_scope
   empty_cart_message:
-    text: 장바구니가 비어 있습니다.
-    exact: false
+    text: 장바구니가 비어 있어요
+    exact: true
     scope: main_scope
   cart_item:
-    css: div:has(> button[aria-label="상품 제거"])
+    css: div:has(> div > button[aria-label="상품 제거"])
     scope: main_scope
   cart_quantity_increase_button:
     role: button

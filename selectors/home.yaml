@@ -29,10 +29,6 @@ elements:
     role: link
     name: 장바구니
     scope: header_scope
-  header_search_button:
-    role: button
-    name: 검색
-    scope: header_scope
   popular_tab_condom_gel:
     role: tab
     name: 콘돔·젤
@@ -97,12 +93,14 @@ elements:
     name: 개인정보처리방침
   footer_order_tracking_link:
     role: link
-    name: 비회원 주문조회
+    name: 비회원 주문 조회
     exact: true
     scope: footer_scope
   footer_cs_faq_link:
     role: link
-    name: 자주 찾는 질문
+    name: 자주 묻는 질문
+    exact: true
+    scope: footer_scope
 
   # ── 이동 후 대상 페이지 헤딩 ────────────────────────────────────────
   # 이용약관 페이지 (/legal/terms-of-use) 의 메인 제목
@@ -112,9 +110,9 @@ elements:
   # 비회원 주문조회 페이지 (/information/order-tracking) 의 메인 제목
   order_tracking_page_heading:
     role: heading
-    name: 비회원 주문조회
+    name: 비회원 주문 조회
     exact: true
-    scope: footer_scope
+    scope: main_scope
 
   home_banner_region:
     role: region

@@ -17,4 +17,6 @@ steps:
     value: /information/order-tracking$
     timeoutMs: 15000
   - action: assert_visible
+    target: order_tracking_page_heading
+  - action: assert_visible
     target: order_number_input

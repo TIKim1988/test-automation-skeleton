@@ -1,14 +1,31 @@
 import { test, expect } from '@playwright/test';
 import { customSteps } from '../steps/custom';
 
-test('자동 검색의 예약된 이동이 끝난 뒤 다음 상품 동작을 실행한다', async ({ page }) => {
-  await page.route('https://search.test/', route => route.fulfill({ contentType: 'text/html; charset=utf-8', body: `
-    <header><input type="search" aria-label="상품 검색" oninput="
-      document.documentElement.dataset.searchPending='true';
-      setTimeout(() => { history.replaceState(null, '', '/search?q='+encodeURIComponent(this.value)); document.documentElement.dataset.searchPending='false'; }, 150);
-    "><button aria-label="검색" onclick="history.pushState(null, '', '/search?q='+encodeURIComponent(document.querySelector('input').value))">검색</button></header>
-    <main><h1>상품검색</h1></main>` }));
+test('헤더 검색은 Enter로 제출하고 검색어가 바뀔 때마다 새 결과 제목까지 기다린다', async ({ page }) => {
+  await page.route('https://search.test/', route => route.fulfill({
+    contentType: 'text/html; charset=utf-8',
+    body: `<header>
+      <button onclick="document.querySelector('form').hidden=false">검색</button>
+      <form role="search" hidden>
+        <input type="search" role="combobox" aria-label="검색어" name="q">
+        <button type="button">검색 닫기</button>
+      </form>
+    </header>
+    <main><h1>홈</h1><h2>검색 결과</h2></main>
+    <script>
+      document.querySelector('form').onsubmit = event => {
+        event.preventDefault();
+        const query = document.querySelector('input').value;
+        history.pushState(null, '', '/search?q=' + encodeURIComponent(query));
+        event.target.hidden = true;
+        setTimeout(() => document.querySelector('h1').textContent = "'" + query + "' 검색 결과", 100);
+      };
+    </script>`,
+  }));
   await page.goto('https://search.test/');
-  await customSteps.search_for(page, { action: 'custom', value: '페로몬' }, {});
-  expect(await page.locator('html').getAttribute('data-search-pending')).toBe('false');
+  for (const value of ['페로몬', '네이키드 휘그']) {
+    await customSteps.search_for(page, { action: 'custom', value }, {});
+    expect(new URL(page.url()).searchParams.get('q')).toBe(value);
+    expect(await page.locator('h1').innerText()).toBe(`'${value}' 검색 결과`);
+  }
 });
