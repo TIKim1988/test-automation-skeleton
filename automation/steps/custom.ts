@@ -37,6 +37,27 @@ export const customSteps: Record<string, CustomStepFn> = {
     await expect(page).toHaveURL(new URL(href, page.url()).href);
     await expect(page.getByRole('main').getByRole('heading', {name:'로마 베이브', exact:true})).toBeVisible();
   },
+  assert_product_login_gate: async (page) => {
+    const main = page.getByRole('main');
+    const heading = page.getByRole('heading', { name: '로그인이 필요한 상품이에요.', exact: true });
+    const gate = main.getByRole('region', { name: '성인 상품 로그인 안내', exact: true });
+    await expect(heading.or(gate)).toBeVisible();
+    if (await gate.isVisible()) {
+      // 상품 정보에도 같은 링크가 있다. 구매 영역에 있는 링크와 상세 정보 제한 안내를 각각 확인한다.
+      const link = gate.getByRole('link', { name: '로그인하고 상품보기', exact: true });
+      await expect(link).toBeVisible();
+      await expect(main.getByText('상세 정보는 로그인 후 볼 수 있어요.', { exact: true })).toBeVisible();
+      const product = new URL(page.url());
+      const signIn = new URL(await link.getAttribute('href') ?? '', product);
+      expect(signIn.origin).toBe(product.origin);
+      expect(signIn.pathname).toBe('/signin');
+      expect(signIn.searchParams.get('callbackUrl'), '로그인 후 원래 상품으로 돌아가야 합니다.').toBe(product.pathname);
+    } else {
+      await expect(heading).toBeVisible();
+      await expect(main.getByRole('link', { name: '로그인', exact: true }),
+        '로그인 안내 본문에 로그인 링크가 필요합니다.').toBeVisible();
+    }
+  },
   capture_product_price: async (page, _step, ctx) => {
     await assertProductQuantity(page, 1);
     ctx.unitPrice = await productTotal(page);

@@ -6,14 +6,7 @@ elements:
   add_to_cart_button:
     role: button
     name: 장바구니 담기
-  login_required_heading:
-    role: heading
-    name: 로그인이 필요한 상품이에요.
-  login_required_link:
-    role: link
-    name: 로그인
-    exact: true
-    scope: main_scope
+  # 별도 로그인 안내 화면과 상품 안의 로그인 안내는 assert_product_login_gate에서 구분한다.
   product_title:
     role: heading
     name: ${product.guest_accessible_name}

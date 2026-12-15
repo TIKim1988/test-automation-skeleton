@@ -11,7 +11,7 @@ last_verified: "2026-10-07"
 steps:
   - action: navigate
     target: product_login_required_page
-  - action: assert_visible
-    target: login_required_heading
-  - action: assert_visible
-    target: login_required_link
+  - action: custom
+    name: assert_product_login_gate
+  - action: assert_hidden
+    target: add_to_cart_button

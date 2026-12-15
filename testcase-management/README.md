@@ -32,9 +32,10 @@
 
 셀렉터 중복 키, scope 순환, fixture 오타, 중복 YAML 경로, 미등록 custom step은 생성 전에 차단해. `last_verified`는 마지막 통과일이며 실패 기록은 `test-health.md`에서 관리해.
 
-## 검색과 장바구니 검증
+## 검색, 상품 상세와 장바구니 검증
 
 - 43개 중 smoke 11개와 regression 29개를 자동 실행합니다. 나머지 regression 3개는 수동 검증 대상입니다.
+- PRODUCT-004는 비회원에게 별도 로그인 안내 화면이 보이거나 상품 안에서 구매와 상세 정보가 제한되는지 확인합니다. 상품 안의 로그인 링크는 해당 상품으로 복귀하도록 설정되어야 합니다. 두 경우 모두 장바구니 담기 버튼이 보이면 실패합니다.
 - `search_for`의 value에는 검색어 또는 `${search.keyword_with_results}`처럼 fixture 변수를 지정해. 헤더 검색창 열기, 입력, Enter 제출, 검색어별 URL과 결과 제목 확인을 수행해. 결과 목록은 `assert_search_results` 또는 `assert_empty_search`로 확인해.
 - `prepare_cart`의 value를 `2`로 지정하면 상품 상세에서 수량 2를 선택해 담아. `assert_cart`, `assert_checkout`에도 기대 수량을 전달해.
 - 수량 변경은 `change_cart_quantity`에 `increase` 또는 `decrease`를 지정해. 삭제 확인은 `confirm_cart_remove`, 비우기 확인은 `confirm_cart_clear`를 써. 이 동작들은 해당 저장 응답 완료까지 확인해.
