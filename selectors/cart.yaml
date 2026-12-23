@@ -3,7 +3,8 @@ pages:
 elements:
   remove_item_x_button:
     role: button
-    name: 상품 제거
+    nameRegex: " 제거$"
+    scope: cart_item
   delete_item_button:
     role: button
     name: 항목 삭제
@@ -41,7 +42,7 @@ elements:
     exact: true
     scope: main_scope
   cart_item:
-    css: div:has(> div > button[aria-label="상품 제거"])
+    css: div:has(> div > button[aria-label$=" 제거"])
     scope: main_scope
   cart_quantity_increase_button:
     role: button

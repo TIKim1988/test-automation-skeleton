@@ -36,11 +36,14 @@ export class CommercePage {
   constructor(readonly page: Page, readonly product: GuestProduct) {}
   private cartRows() {
     // 상품명과 제거 버튼이 있는 머리글의 형제 영역에 수량과 할인가 합계가 있다.
-    return this.page.getByRole('main').locator('div:has(> div > button[aria-label="상품 제거"])');
+    return this.page.getByRole('main').locator('div:has(> div > button[aria-label$=" 제거"])');
   }
   cartRow() {
     return this.cartRows()
       .filter({ has: this.page.getByRole('link', { name: this.product.guest_accessible_name, exact: true }) });
+  }
+  cartRemoveButton() {
+    return this.cartRow().getByRole('button', { name: / 제거$/ });
   }
   async addProduct(quantity = 1, existing: CartLine[] = []) {
     positiveQuantity(String(quantity));
@@ -93,7 +96,7 @@ export class CommercePage {
   async assertEmptyCart() {
     const main = this.page.getByRole('main');
     await expect(main.getByRole('status').getByText('장바구니가 비어 있어요', {exact:true})).toBeVisible();
-    await expect(main.getByRole('button', {name:'상품 제거',exact:true})).toHaveCount(0);
+    await expect(this.cartRows()).toHaveCount(0);
     await expect(main.getByRole('button', {name:/상품 주문하기$/})).toHaveCount(0);
     await expect(main.getByRole('link', {name:'쇼핑하기',exact:true})).toBeVisible();
     await expect(main.getByRole('link', {name:'홈으로',exact:true})).toBeVisible();
