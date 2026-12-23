@@ -46,8 +46,7 @@ elements:
     exact: true
   store_wishlist_button:
     role: button
-    name: 찜하기
-    exact: true
+    nameRegex: '(^| )찜하기$'
     scope: store_guest_product
   store_guest_product:
     css: article:has(a[href="/product/${product.guest_accessible_slug}"])

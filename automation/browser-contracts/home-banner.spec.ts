@@ -21,8 +21,8 @@ const server = createServer((request, response) => {
   response.end(`<main><section><div role="region" aria-label="이벤트 배너">
     <a id="first" href="${href}" target="${target}" ${click}>첫 배너</a>
     <a href="/blog/story">두 번째 배너</a></div>
-    <button aria-label="1번으로 이동">첫 슬라이드</button>
-    <button aria-label="2번으로 이동">두 번째 슬라이드</button></section>
+    <div aria-hidden="true"><button aria-label="1번으로 이동">첫 슬라이드</button>
+    <button aria-label="2번으로 이동">두 번째 슬라이드</button></div></section>
     <section><button aria-label="1번으로 이동" onclick="document.querySelector('#first').href='/wrong'">다른 슬라이더</button></section></main>`);
 });
 let origin: string;

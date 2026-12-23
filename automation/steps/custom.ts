@@ -7,7 +7,8 @@ export const customSteps: Record<string, CustomStepFn> = {
   open_home_banner: async (page, step) => {
     const slide = positiveQuantity(step.value);
     const banner = page.getByRole('region', {name:'이벤트 배너', exact:true, includeHidden:true});
-    await page.locator('section').filter({has:banner}).getByRole('button', {name:`${slide}번으로 이동`, exact:true}).click();
+    // 화면의 도트는 aria-hidden 영역 안에 있지만 브라우저에서 실제 클릭할 수 있어.
+    await page.locator('section').filter({has:banner}).getByRole('button', {name:`${slide}번으로 이동`, exact:true, includeHidden:true}).click();
     const link = banner.getByRole('link', {includeHidden:true}).nth(slide - 1);
     await expect(link).toBeVisible();
     const href = await link.getAttribute('href');
@@ -87,7 +88,7 @@ export const customSteps: Record<string, CustomStepFn> = {
     ctx.cartLines = [firstLine, {product:second,quantity:1,unitPrice:secondPrice}];
   },
   remove_primary_cart_item: async (page, _step, ctx) => {
-    await new CommercePage(page, ctx.product as GuestProduct).cartRow().getByRole('button', {name:'상품 제거',exact:true}).click();
+    await new CommercePage(page, ctx.product as GuestProduct).cartRemoveButton().click();
     await cartMutation(page, 'DELETE', () => page.getByRole('button', {name:'빼기',exact:true}).click());
   },
   change_cart_quantity: async (page, step, ctx) => {
