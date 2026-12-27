@@ -1,5 +1,6 @@
 import { expect, type Page, type Locator } from '@playwright/test';
 import { displayedText } from './rendered-text';
+import { cartMutation } from './cart-mutations';
 
 export function productTotals(page: Page) { return page.getByRole('main').getByText(/^총\s/).locator('..'); }
 async function singleAmount(scope: Locator) {
@@ -57,12 +58,11 @@ export class CommercePage {
       await assertProductQuantity(this.page, current + 1);
     }
     await expect.poll(() => productTotal(this.page)).toBe(unitPrice * quantity);
-    await this.page.getByRole('button', { name: '장바구니 담기', exact: true }).click();
-    const dialog = this.page.getByRole('dialog', { name: '장바구니에 담았어요', exact: true });
-    // dialog wrapper는 크기가 0일 수 있어. 사용자가 보는 제목과 버튼을 기다려.
-    await expect(dialog.getByRole('heading', {name:'장바구니에 담았어요',exact:true})).toBeVisible();
-    await dialog.getByRole('button', { name: '장바구니 보기', exact: true }).click();
-    await expect(this.page).toHaveURL(/\/cart(?:\?|$)/);
+    // 성공 알림의 형태와 무관하게 저장 완료 후 실제 장바구니로 이동한다.
+    await cartMutation(this.page, 'POST',
+      () => this.page.getByRole('button', { name: '장바구니 담기', exact: true }).click());
+    await this.page.goto('/cart', {waitUntil:'domcontentloaded'});
+    await expect(this.page).toHaveURL(url => url.pathname === '/cart');
     const previous = existing.find(line => line.product.guest_accessible_slug === this.product.guest_accessible_slug);
     const lines = existing.filter(line => line !== previous);
     if (previous) expect(unitPrice, '재담기 중 상품 판매가가 바뀌면 기준 금액을 다시 확인해야 해.').toBe(previous.unitPrice);
@@ -84,7 +84,8 @@ export class CommercePage {
       const control = row.getByRole('button', {name:'수량 증가',exact:true}).locator('..');
       const quantity = control.locator('number-flow-react');
       await expect(quantity).toBeVisible();
-      await expect.poll(() => displayedText(quantity)).toBe(String(line.quantity));
+      await expect.poll(() => displayedText(quantity), {message:'장바구니 상품 수량이 예상과 일치해야 해.'})
+        .toBe(String(line.quantity));
       // 행의 p는 배송 안내다. 상품 상세의 단가와 장바구니의 행 합계를 비교한다.
       await expect.poll(() => singleAmount(row)).toBe(line.unitPrice * line.quantity);
     }

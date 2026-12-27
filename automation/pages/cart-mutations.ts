@@ -1,7 +1,7 @@
 import { expect, type Page } from '@playwright/test';
 
 // 장바구니 UI는 응답 전에 바뀔 수 있어. 이동과 새로고침 전에 해당 저장 요청의 완료를 확인해.
-export async function cartMutation(page: Page, method: 'PATCH' | 'DELETE', action: () => Promise<unknown>) {
+export async function cartMutation(page: Page, method: 'POST' | 'PATCH' | 'DELETE', action: () => Promise<unknown>) {
   const origin = new URL(page.url()).origin;
   const [response] = await Promise.all([
     page.waitForResponse(response => {
